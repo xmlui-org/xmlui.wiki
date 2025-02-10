@@ -1,19 +1,30 @@
 # **Deploying an XMLUI helper service on AWS EC2**
-This guide helps you deploy your **SQLite-backed service** on **AWS EC2**.  
 
-Depending on your experience level and permissions, there are **four deployment paths**:  
-- **Using SSH vs. No SSH**  
-- **Provisioning the EC2 instance yourself vs. Admin-provisioned**  
+This guide helps you deploy a basic **XMLUI helper service** on **AWS EC2**.
 
-Follow the **path that best matches your access level**.
+## What is helper service and why do I need it?
+You might not need it! A basic XMLUI app can run from an S3 bucket with no extra support, see the [guiden for basic S3 hosting](guide-basic-s3-bucket-hosting) with no extra support. You'll need a helper service for one or both of these reasons:
+
+- Your app uses SQL to read from and/or write to a database.
+
+- Your app needs to read from and/or write to an API that does not support CORS.
+
+We provide a [lightweight open source server]() that enables both. It's a single binary that you can easily copy into any deployment. It embeds SQLite, and defaults to a file, `data.db`, that you can also easily deploy. You can go a long way with SQLite! But if you want to use your own database, the server's `/query` endpoint can be adjusted to point to it.
+
+Similarly the CORS proxy (the `/proxy`) endpoint can be adjusted to point to your own service if desired.
+
+Depending on your experience level and permissions, there are four deployment paths, follow the one that best matches your access level.
 
 ---
 
 ## **📌 Table of Contents**
-1. [Dev Uses SSH & Provisions EC2](#dev-uses-ssh--provisions-ec2)
-2. [Dev Uses SSH & Admin Provisions EC2](#dev-uses-ssh--admin-provisions-ec2)
-3. [Dev Uses No SSH & Provisions EC2](#dev-uses-no-ssh--provisions-ec2)
-4. [Dev Uses No SSH & Admin Provisions EC2](#dev-uses-no-ssh--admin-provisions-ec2)
+- I am allowed to use a CloudFormation template to provision the instance.
+- My admin can use a CloudFormation template on my behalf to provision the instance.
+- I want to use the AWS console, and am allowed to provision an EC2 instance.
+- I want to use the AWS console, but my admin has to provision the instance.
+- I am OK with SSH and allowed to provision the instance.
+- I am OK with SSH but my admin has to provision the instance.
+
 
 ---
 
@@ -21,11 +32,11 @@ Follow the **path that best matches your access level**.
 
 ### **🔹 Dev Uses SSH & Provisions EC2**
 <details>
-  <summary><strong>Click to Expand</strong></summary>
+  <summary><strong>Details</strong></summary>
 
 ### **Overview**
 - You will **create the EC2 instance** and **set up SSH access**.
-- You will **manually upload and run** the SQLite server.
+- You will **manually upload and run** the server.
 
 ### **Steps**
 1. **Log into AWS** and go to **EC2 Dashboard**.
@@ -46,26 +57,31 @@ Follow the **path that best matches your access level**.
 
 ```mermaid
 graph TD;
-    A[Business Developer] -->|Uses SSH| B[Dev creates EC2 & uses SSH];
-    A -->|No SSH| C[Dev uses AWS Console];
+    A[Business Developer] -->|Allowed to use CloudFormation| B[Dev provisions EC2 via CloudFormation];
+    A -->|Admin provisions CloudFormation| C[Admin provisions EC2 via CloudFormation];
 
-    B -->|Admin provisions EC2| D[Admin sets up EC2, Dev connects via SSH];
-    B -->|Dev provisions EC2| E[Dev sets up EC2 & Security Group];
+    A -->|Wants to use AWS Console| D[Dev provisions EC2 via AWS Console];
+    A -->|Admin provisions EC2| E[Admin provisions EC2, Dev uses AWS Console];
 
-    C -->|Admin provisions EC2| F[Admin sets up EC2, Dev uses S3 + Session Manager];
-    C -->|Dev provisions EC2| G[Dev sets up EC2 & uses S3 + Session Manager];
+    A -->|Uses SSH| F[Dev provisions EC2 & connects via SSH];
+    A -->|Admin provisions EC2| G[Admin provisions EC2, Dev connects via SSH];
 
-    D -->|Deploy SQLite Server| X1[SSH: Upload files & start server];
-    E -->|Deploy SQLite Server| X2[SSH: Upload files & start server];
+    B -->|Deploy Server| X1[CloudFormation + S3 Upload + Session Manager];
+    C -->|Deploy Server| X2[CloudFormation + S3 Upload + Session Manager];
 
-    F -->|Deploy SQLite Server| X3[S3 Upload & EC2 Session Manager];
-    G -->|Deploy SQLite Server| X4[S3 Upload & EC2 Session Manager];
+    D -->|Deploy Server| X3[AWS Console + S3 Upload + Session Manager];
+    E -->|Deploy Server| X4[AWS Console + S3 Upload + Session Manager];
+
+    F -->|Deploy Server| X5[SSH: Upload files & start server];
+    G -->|Deploy Server| X6[SSH: Upload files & start server];
 
     style A fill:#f9f,stroke:#333,stroke-width:2px;
     style B fill:#bbf,stroke:#333,stroke-width:2px;
     style C fill:#bbf,stroke:#333,stroke-width:2px;
-    style D fill:#bfb,stroke:#333,stroke-width:2px;
-    style E fill:#bfb,stroke:#333,stroke-width:2px;
-    style F fill:#ffb,stroke:#333,stroke-width:2px;
-    style G fill:#ffb,stroke:#333,stroke-width:2px;
+    style D fill:#ffb,stroke:#333,stroke-width:2px;
+    style E fill:#ffb,stroke:#333,stroke-width:2px;
+    style F fill:#bfb,stroke:#333,stroke-width:2px;
+    style G fill:#bfb,stroke:#333,stroke-width:2px;
 ```
+
+
