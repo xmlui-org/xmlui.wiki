@@ -1,3 +1,3 @@
 Welcome to the xmlui wiki!
 
-[hosting](hosting)
+[AWS hosting](AWS hosting)
