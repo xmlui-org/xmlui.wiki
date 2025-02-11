@@ -29,7 +29,7 @@ Depending on your experience level and permissions, there are a variety of deplo
 
 ### I am OK with SSH and allowed to provision an EC2 instance
 
-<details>
+<details open>
   <summary><strong>Details</strong></summary>
   
 - You will create the EC2 instance and set up SSH access.
