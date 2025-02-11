@@ -22,6 +22,19 @@ A basic XMLUI app can run from an S3 bucket with no extra support, see the [guid
 
 We provide a [lightweight open source server]() that enables both. It's a single binary that you can easily copy into any deployment. It embeds SQLite, and defaults to a file, `data.db`, that you can also easily deploy. You can go a long way with SQLite! But if you want to use your own database, the server's `/query` endpoint can be adjusted to point to it. Similarly the CORS proxy (the `/proxy`) endpoint can be adjusted to point to your own service if desired.
 
+## What else do I need?
+
+An XMLUI minimally comprises:
+
+```
+├── Main.xmlui
+├── index.html
+└── xmlui
+    └── xmlui-standalone.umd.js
+```
+
+This structure can live anywhere: your local machine, a web server, S3, etc. If you want to host it on S3 see []
+
 
 ## 🔀 Deployment paths for helper service
 
@@ -29,7 +42,7 @@ Depending on your experience level and permissions, there are a variety of deplo
 
 ### I am OK with SSH and allowed to provision an EC2 instance
 
-<details open>
+<details>
   <summary><strong>Details</strong></summary>
   
 - You will create the EC2 instance and set up SSH access.
@@ -44,7 +57,7 @@ Depending on your experience level and permissions, there are a variety of deplo
    - Create a Security Group allowing:
      - `SSH (22)` (Your IP only)
      - `TCP (8080)` (Open to the web for API access).
-   - Create a key pair and download the `.pem` file.
+   - Create a key pair and download the `.pem` file. `chmod 400` the file.
    - Click Launch.
 
 3. Connect via SSH:
