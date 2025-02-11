@@ -4,13 +4,17 @@ This guide helps you deploy a basic XMLUI helper service on AWS EC2.
 
 ## When do I need to deploy?
 
-You might not need to! XMLUI is happy to run on your local machine. Use it that way to prototype and develop apps. If you want to share your prototype, you can use a tool like Tailscale to temporarily expose your local machine to the internet, or just to your team.
+You might not need to! 
+
+XMLUI is happy to run on your local machine. Use it that way to prototype and develop apps. If you want to share your prototype, you can use a tool like Tailscale to temporarily expose your local machine to the internet, or just to your team.
 
 This deployment guide assumes you have an app you want to put into production. 
 
 ## What is the helper service and why might I need it?
 
-You might not need it! A basic XMLUI app can run from an S3 bucket with no extra support, see the [guide for basic S3 hosting](guide-basic-s3-bucket-hosting) with no extra support. You'll need a helper service for one or both of these reasons:
+You might not need it! 
+
+A basic XMLUI app can run from an S3 bucket with no extra support, see the [guide for basic S3 hosting](guide-basic-s3-bucket-hosting) with no extra support. You'll need a helper service for one or both of these reasons:
 
 - Your app uses SQL to read from and/or write to a database.
 
