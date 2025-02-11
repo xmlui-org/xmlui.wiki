@@ -82,9 +82,8 @@ Depending on your experience level and permissions, there are a variety of deplo
 
 ### I am OK with SSH but my admin has to provision an EC2 instance
 
-<summary><strong></strong></summary>
 <details>
-  <summary><strong>Details</strong></summary>
+  <summary>Details</summary>
 </details>
 
 ### I am OK with SSH but my admin has to provision an EC2 instance
@@ -128,6 +127,7 @@ graph TD;
     A -->|OK with AWS Console, allowed to provision| F[Launch EC2 using AWS Console]
     A -->|AWS Console, admin provisions EC2| G[Admin provisions EC2 using AWS Console]
 ```
+
 
 
 
