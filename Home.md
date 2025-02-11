@@ -1,5 +1,7 @@
 Welcome to the xmlui wiki!
 
-AWS hosting
+# AWS hosting
 
-xmlui‐helper‐on‐ec2
+[Hosting XMLUI static files on S3]()
+
+[Hosting the XMLUI helper service on EC2](xmlui‐helper‐on‐ec2)
