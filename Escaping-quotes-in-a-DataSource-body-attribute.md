@@ -7,7 +7,7 @@ i am an environment called xmlui
 i can do this:
 
     <DataSource id="count" url="http://hn.jonudell.info:8081/query" 
-        body='{ { "sql": "select count(*) from hn" } }'
+        body='{ { "sql": "select count(*) as count from hn" } }'
         method="POST" />
 
 the body attribute is a string
@@ -26,7 +26,7 @@ with me so far?
 
 **User**: how can i write the query 
 
-    select count(*) from hn where title like 'Ask HN'
+    select count(*) as count from hn where title like '%Ask HN%'
 
 ---
 
@@ -38,7 +38,7 @@ with me so far?
 
 In short, you get something like:
 
-    body='{ { "sql": "select count(*) from hn where title like \'Ask HN\'" } }'
+    body='{ { "sql": "select count(*) as count from hn where title like \'%Ask HN%\'" } }'
 
 Step by step:
 - The XML attribute is `'...'`.
@@ -62,7 +62,7 @@ That should work cleanly in your environment.
 
     <DataSource id="count"
         url="http://hn.jonudell.info:8081/query"
-        body='{ { "sql": "select count(*) from hn where title like &apos;Ask HN&apos;" } }'
+        body='{ { "sql": "select count(*) as count from hn where title like &apos;%Ask HN%&apos;" } }'
         method="POST" />
 
 Breaking it down:
