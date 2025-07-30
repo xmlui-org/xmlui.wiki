@@ -10,7 +10,7 @@ In theory our declarative nature enables strong observability: https://gist.gith
 
 Of course what is useful to agents is also useful to humans. With logging turned on I can watch the event flow and make my own course corrections.
 
-We have done an initial test in https://github.com/xmlui-org/xmlui/compare/main...judell/reactivity-debugger. I was calling it a reactivity debugger because that's what prompted the exercise but it's really about observability. In that prototype we log to sqlite which is fun for querying, but more fundamentally this would be a structured, JSON-event-based log for automation.
+We have done an initial test in https://github.com/xmlui-org/xmlui/compare/main...judell/reactivity-debugger. I was calling it a reactivity debugger because that's what prompted the exercise but it's really about observability. In that prototype we log to sqlite which is fun for querying, but more fundamentally this would be a structured, JSONL-event-based log for automation.
 
 This is a sketch of some of the structured, timestamped events we would need. What else? I wouldn't overthink it, we'll discover as we go, the key is to turn on this kind of logging, enable the MCP server to watch and search those logs, try stuff, iterate.
 
